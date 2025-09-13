@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container" id="third" style="padding:60px 20px;">
+  <div class="glass-card text-center">
+    <h3>📊 Assessment Result</h3>
+
+    <!-- Uploaded Image -->
+    {% if filename %}
+      <img src="{{ url_for('uploaded_file', filename=filename) }}"
+           id="picture"
+           class="img-fluid mt-3 mb-4 rounded shadow"
+           style="max-width:420px;">
+    {% endif %}
+
+    {% if result %}
+      <!-- Results Table -->
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <table class="table table-dark table-hover table-bordered rounded">
+            <tbody>
+              <!-- Car Validation -->
+              <tr>
+                <th>Car Validation</th>
+                <td>{{ result['car'] }}</td>
+              </tr>
+
+              <!-- Damage Detection -->
+              <tr>
+                <th>Damage Detection</th>
+                <td>
+                  {% if result['damage'] == "Damaged" %}
+                    <span class="badge badge-status badge-damage">Damaged</span>
+                  {% elif result['damage'] == "Not Damaged" %}
+                    <span class="badge badge-status badge-safe">Not Damaged</span>
+                  {% else %}
+                    <span class="badge bg-secondary">N/A</span>
+                  {% endif %}
+                </td>
+              </tr>
+
+              <!-- Fraud Detection (only if damaged) -->
+              {% if result['damage'] == "Damaged" %}
+              <tr>
+                <th>Fraud Detection</th>
+                <td>
+                  {% if result['fraud'] == "Fraudulent" %}
+                    <span class="badge bg-danger">Fraudulent Claim</span>
+                  {% elif result['fraud'] == "Legitimate" %}
+                    <span class="badge bg-success">Legitimate Claim</span>
+                  {% else %}
+                    <span class="badge bg-secondary">N/A</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Final Verdict -->
+      <div class="alert alert-info mt-4" style="font-size:18px;">
+        {{ result.get('final') }}
+      </div>
+    {% else %}
+      <div class="alert alert-danger">⚠️ No result returned from the pipeline.</div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="mt-4">
+      <a href="{{ url_for('home') }}" class="btn btn-glass">🔄 Assess Another Image</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

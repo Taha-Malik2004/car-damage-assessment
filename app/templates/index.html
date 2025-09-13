@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container" id="third" style="padding:60px 20px;">
+  <div class="glass-card text-center">
+    <h3>📷 Upload Your Car Image</h3>
+    <p class="text-muted">Drag & drop or click to upload</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert alert-warning mt-3">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('upload_and_classify') }}" enctype="multipart/form-data" onsubmit="loading();">
+      <label class="dropzone">
+        <input type="file" name="file" accept="image/*" required hidden onchange="this.form.submit()">
+        <span style="font-size:18px;">⬆️ Drop Image Here or Click to Upload</span>
+      </label>
+    </form>
+
+    <hr>
+    <h5>💡 Tips for Best Results</h5>
+    <ul class="text-start text-light" style="max-width:500px; margin:auto;">
+      <li>Use clear images with good lighting.</li>
+      <li>Focus on the front, rear, or side damage.</li>
+      <li>Upload one car per image.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

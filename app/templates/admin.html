@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container" style="padding:60px;">
+  <div class="glass-card">
+    <h3>👨‍💼 Admin Dashboard</h3>
+    <table class="table table-dark table-hover mt-3">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Vehicle</th>
+          <th>Phone</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user[0] }}</td>
+          <td>{{ user[1] }}</td>
+          <td>{{ user[2] }}</td>
+          <td>{{ user[3] }}</td>
+          <td>{{ user[4] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
